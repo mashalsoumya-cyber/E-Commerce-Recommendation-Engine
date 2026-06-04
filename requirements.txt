@@ -1,0 +1,4 @@
+# Standard-library version: no external dependencies required.
+# Optional for richer API docs:
+# fastapi
+# uvicorn

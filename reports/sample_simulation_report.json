@@ -1,0 +1,11 @@
+{
+  "note": "Run python main.py --simulate to generate the latest report.",
+  "sample_users": ["U100", "U101", "U102"],
+  "sample_features": [
+    "personalized recommendations",
+    "similar product lookup",
+    "category-wise ranking",
+    "cold-start fallback",
+    "exploration control"
+  ]
+}

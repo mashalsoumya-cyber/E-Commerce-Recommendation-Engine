@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>E-Commerce Recommendation Engine</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>E-Commerce Recommendation Engine</h1>
+        <p>Hybrid DSA recommender with similarity, heap ranking, cold-start, diversity, and exploration.</p>
+      </div>
+      <div class="status">Live demo</div>
+    </header>
+
+    <main>
+      <section class="toolbar" aria-label="Recommendation controls">
+        <label>
+          User
+          <select id="userSelect"></select>
+        </label>
+        <label>
+          Product
+          <select id="productSelect"></select>
+        </label>
+        <label>
+          Category
+          <select id="categorySelect"></select>
+        </label>
+        <button id="recommendBtn">Recommend</button>
+        <button id="similarBtn">Similar</button>
+        <button id="categoryBtn">Category Top</button>
+      </section>
+
+      <section class="metrics">
+        <article>
+          <strong id="productCount">0</strong>
+          <span>Products</span>
+        </article>
+        <article>
+          <strong id="userCount">0</strong>
+          <span>Users</span>
+        </article>
+        <article>
+          <strong>O(log n)</strong>
+          <span>Top-N heap extraction</span>
+        </article>
+        <article>
+          <strong>Hybrid</strong>
+          <span>Content + behavior</span>
+        </article>
+      </section>
+
+      <section>
+        <div class="section-title">
+          <h2 id="resultTitle">Personalized Recommendations</h2>
+          <p id="resultSubtitle">Ranked using interaction weights, product similarity, search terms, ratings, and popularity.</p>
+        </div>
+        <div id="results" class="grid"></div>
+      </section>
+
+      <section class="explain">
+        <h2>Algorithm Pipeline</h2>
+        <ol>
+          <li>Load catalog, users, searches, and interactions into hash maps.</li>
+          <li>Build an item similarity graph using category, brand, price, and tag Jaccard score.</li>
+          <li>Generate candidates from similar items, preferred categories, and popularity fallback.</li>
+          <li>Rank candidates with weighted relevance and a priority queue.</li>
+          <li>Filter purchased items, cap repeated categories/brands, and inject exploration.</li>
+        </ol>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
